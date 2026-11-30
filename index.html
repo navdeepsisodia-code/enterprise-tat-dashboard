@@ -52,7 +52,7 @@
 <body>
 <main>
   <h1>Enterprise TAT</h1>
-  <p class="muted" id="lead">For each enterprise: did QC finish inside the promised TAT? The window is the last 7 days, from midnight IST through the latest read. The clock starts when the SKU is created and stops at the first QC-done.</p>
+  <p class="muted" id="lead">For each QC client: did QC finish inside the promised TAT? The window is the last 7 days, from midnight IST through the latest read. The clock starts when the SKU is created and stops at the first QC-done.</p>
   <p class="muted" id="fresh" style="margin-top:8px">Loading the latest read…</p>
   <div class="stats" id="stats"></div>
   <div class="charts" id="charts"></div>
@@ -171,8 +171,8 @@ function paint(meta) {
   const lateEnt = ROWS.filter(r => r.late > 0).length;
   const waitOnly = ROWS.filter(r => r.verdict === "No" && r.late === 0).length;
   const pct = judged ? Math.round(100 * on / judged) : 0;
-  document.getElementById("lead").textContent = "For each enterprise: did QC finish inside the promised TAT? This read covers " + meta.window_label + ". The clock starts when the SKU is created and stops at the first QC-done.";
-  document.getElementById("fresh").textContent = "Last read " + meta.read_at_ist + ". " + ROWS.length + " eligible enterprises. A new read is published about every 30 minutes, and this page picks it up on its own.";
+  document.getElementById("lead").textContent = "For each QC client: did QC finish inside the promised TAT? This read covers " + meta.window_label + ". The clock starts when the SKU is created and stops at the first QC-done.";
+  document.getElementById("fresh").textContent = "Last read " + meta.read_at_ist + ". " + ROWS.length + " QC clients, from enterprise details where quality check is on and the account is not a test account. A new read is published about every 30 minutes, and this page picks it up on its own.";
   document.getElementById("stats").innerHTML =
     '<div class="stat ok"><b>' + meeting + '</b><span>meeting TAT</span></div>' +
     '<div class="stat bad"><b>' + missed + '</b><span>missed TAT</span></div>' +
